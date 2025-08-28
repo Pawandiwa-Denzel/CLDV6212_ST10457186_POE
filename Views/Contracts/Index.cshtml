@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ABCRetailers.Models.Contract>
+
+<h2>Contracts</h2>
+<p><a class="btn btn-primary" href="@Url.Action("Create")">Add New Contract</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Contract Name</th>
+            <th>Customer Name</th>
+            <th>Contract Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var contract in Model)
+        {
+            <tr>
+                <td>@contract.ContractName</td>
+                <td>@contract.CustomerName</td>
+                <td>@contract.ContractDate.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = contract.RowKey })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = contract.RowKey })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

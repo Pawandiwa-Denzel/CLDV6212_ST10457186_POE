@@ -1,0 +1,31 @@
+﻿@model IEnumerable<ABCRetailers.Models.Order>
+
+<h2>Orders</h2>
+<p><a class="btn btn-primary" href="@Url.Action("Create")">Add New Order</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.CustomerName</td>
+                <td>@order.ProductName</td>
+                <td>@order.Quantity</td>
+                <td>@order.TotalPrice.ToString("C")</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = order.RowKey })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = order.RowKey })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

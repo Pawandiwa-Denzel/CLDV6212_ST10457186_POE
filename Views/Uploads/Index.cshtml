@@ -1,0 +1,27 @@
+﻿@model IEnumerable<ABCRetailers.Models.Upload>
+
+<h2>Uploads</h2>
+<p><a class="btn btn-primary" href="@Url.Action("Create")">Add New Upload</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>File Name</th>
+            <th>File URL</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var upload in Model)
+        {
+            <tr>
+                <td>@upload.FileName</td>
+                <td><a href="@upload.FileUrl" target="_blank">@upload.FileUrl</a></td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = upload.RowKey })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = upload.RowKey })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

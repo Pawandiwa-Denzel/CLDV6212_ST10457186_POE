@@ -1,0 +1,16 @@
+﻿@model ABCRetailers.Models.Upload
+
+<h2>Add New Upload</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label>File Name</label>
+        <input class="form-control" asp-for="FileName" required />
+    </div>
+    <div class="form-group mb-3">
+        <label>File URL</label>
+        <input class="form-control" asp-for="FileUrl" required />
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>
